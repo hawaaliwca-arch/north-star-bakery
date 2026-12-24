@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Products | North Star Bakery</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header>
@@ -20,6 +21,21 @@
   </header>
   <main>
     <h1>Our bakery products</h1>
+    <section class="panel favorites-panel" id="favorites-widget" aria-labelledby="favorites-title" hidden>
+      <h2 id="favorites-title">Save your bakery favorites</h2>
+      <p>Pick the treats you would like to remember for your next preorder.</p>
+      <div id="favorite-options" class="favorite-options"></div>
+      <div class="favorites-summary">
+        <h3>Your favorites</h3>
+        <p id="favorite-count" role="status" aria-live="polite"></p>
+        <ul id="favorite-list"></ul>
+        <div class="favorite-actions">
+          <a href="contact.html" class="button-link">Plan a preorder</a>
+          <button type="button" id="clear-favorites" class="secondary-button">Clear favorites</button>
+        </div>
+      </div>
+      <p id="storage-note" class="small-note">Favorites are saved in this browser, not sent to the bakery.</p>
+    </section>
     <div class="layout">
     <section class="panel">
       <h2>Breads</h2>

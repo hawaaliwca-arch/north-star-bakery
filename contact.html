@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | North Star Bakery</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header>
@@ -24,32 +25,39 @@
     <section class="panel">
       <h2>Send a request</h2>
       <p>Fields marked (required) must be completed.</p>
-      <form action="contact.html" method="post">
+      <form action="contact.html" method="post" id="request-form">
+        <div id="saved-favorites" class="saved-favorites" hidden>
+          <strong>Saved favorites from your product list</strong>
+          <p id="saved-items"></p>
+          <button type="button" class="secondary-button" id="insert-favorites">Add favorites to item details</button>
+          <p id="saved-status" role="status"></p>
+        </div>
         <fieldset>
           <legend>Your contact information</legend>
           <p><label for="name">Name (required)</label>
-            <input id="name" name="name" type="text" autocomplete="name" required></p>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><span class="field-error" id="name-error" aria-live="polite"></span></p>
           <p><label for="email">Email (required)</label>
-            <input id="email" name="email" type="email" autocomplete="email" required></p>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><span class="field-error" id="email-error" aria-live="polite"></span></p>
         </fieldset>
         <fieldset>
           <legend>Request information</legend>
           <p><label for="type">Request type (required)</label>
-            <select id="type" name="type" required>
+            <select id="type" name="type" required aria-describedby="type-error">
               <option value="">Choose a request type</option>
               <option value="preorder">Preorder</option>
               <option value="question">General question</option>
-            </select></p>
+            </select><span class="field-error" id="type-error" aria-live="polite"></span></p>
           <p><label for="pickup">Preferred pickup date (for preorders)</label>
-            <input id="pickup" name="pickup" type="date"></p>
+            <input id="pickup" name="pickup" type="date" aria-describedby="pickup-error"><span class="field-error" id="pickup-error" aria-live="polite"></span></p>
           <p><label for="details">Item details or question (required)</label>
-            <textarea id="details" name="details" rows="5" required></textarea></p>
+            <textarea id="details" name="details" rows="5" required aria-describedby="details-error"></textarea><span class="field-error" id="details-error" aria-live="polite"></span></p>
           <p><label for="allergies">Allergy notes (optional)</label>
             <textarea id="allergies" name="allergies" rows="3"></textarea></p>
         </fieldset>
-        <button type="submit">Submit request</button>
+        <button type="submit">Review request</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
       </form>
-      <p>This demonstration form does not send orders.</p>
+      <p>This demonstration form validates your request locally; it does not send orders or save personal contact information.</p>
     </section>
     <section class="panel">
       <h2>Location and hours</h2>
