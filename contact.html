@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | North Star Bakery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">North Star Bakery</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>Contact and preorder requests</h1>
+    <div class="layout">
+    <section class="panel">
+      <h2>Send a request</h2>
+      <p>Fields marked (required) must be completed.</p>
+      <form action="contact.html" method="post">
+        <fieldset>
+          <legend>Your contact information</legend>
+          <p><label for="name">Name (required)</label>
+            <input id="name" name="name" type="text" autocomplete="name" required></p>
+          <p><label for="email">Email (required)</label>
+            <input id="email" name="email" type="email" autocomplete="email" required></p>
+        </fieldset>
+        <fieldset>
+          <legend>Request information</legend>
+          <p><label for="type">Request type (required)</label>
+            <select id="type" name="type" required>
+              <option value="">Choose a request type</option>
+              <option value="preorder">Preorder</option>
+              <option value="question">General question</option>
+            </select></p>
+          <p><label for="pickup">Preferred pickup date (for preorders)</label>
+            <input id="pickup" name="pickup" type="date"></p>
+          <p><label for="details">Item details or question (required)</label>
+            <textarea id="details" name="details" rows="5" required></textarea></p>
+          <p><label for="allergies">Allergy notes (optional)</label>
+            <textarea id="allergies" name="allergies" rows="3"></textarea></p>
+        </fieldset>
+        <button type="submit">Submit request</button>
+      </form>
+      <p>This demonstration form does not send orders.</p>
+    </section>
+    <section class="panel">
+      <h2>Location and hours</h2>
+      <p>Neighborhood shopping district; street address to be confirmed.</p>
+      <p>Monday-Saturday: 7 AM-4 PM; Sunday: closed.</p>
+    </section>
+    </div>
+  </main>
+  <footer>
+    <p>North Star Bakery | Handmade for our community</p>
+  </footer>
+</body>
+</html>
